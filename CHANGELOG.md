@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- V1-R-005g: corrected derived variants, which change the replacement of a
+  refuted rule (result, residual integrals or shape) under their own `id`, keep
+  the source `legacy_id`, pattern and the parent's conditions as a prefix, carry
+  a `corrected:` finding naming the parent and the change, and must be proved;
+  the parent stays with its counterexample.
+- V1-R-005e: a strengthened rule may be strengthened again (a descendant, with
+  a `descendant:` finding naming its parent).
 - Draft distributions profile (docs/distributions-profile.md): distributions
   as functionals on test functions, provisional heads for Dirac δ^(k)_a,
   Heaviside (with an explicit H(0) profile field), pairing and distributional

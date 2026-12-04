@@ -177,7 +177,11 @@ A rule record has `id`, `legacy_id`, `description`, `variables`, `pattern`,
   proved: its verification records are then `unproved`, and a finding
   beginning with `numerical:` states the evidence (how many assignments and
   points were checked, and how).  Numerical evidence is not a proof; an
-  engine SHOULD treat such a rule like any other unproved rule.
+  engine SHOULD treat such a rule like any other unproved rule.  A
+  strengthened rule MAY itself be strengthened again (a *descendant*): its
+  conditions are its parent's followed by further ones, its `id` extends the
+  parent's, and a finding beginning with `descendant:` names the parent, whose
+  verification records stay as they are.
 - **V1-R-005f.**  An independently proved *generalized* derived variant MAY
   replace, rather than preserve, the converted v0.1 conditions. It MUST have
   its own `id`, retain the source `legacy_id`, pattern and replacement, and
@@ -190,6 +194,20 @@ A rule record has `id`, `legacy_id`, `description`, `variables`, `pattern`,
   apply independently to the generalized variant. A structural faithfulness
   check MUST report such variants separately; it cannot establish their
   mathematical validity merely from their verification metadata.
+- **V1-R-005g.**  A *corrected* derived variant MAY change the replacement of
+  a migrated or strengthened rule whose statement is refuted (an edited result,
+  edited or removed residual integrals, a changed rule shape), for instance to
+  fix a sign or to restate a residual so that it is defined wherever the
+  integrand is.  It MUST have its own `id` (conventionally the parent `id` with
+  a suffix naming the correction), retain the source `legacy_id` and pattern,
+  keep the parent's conditions as an ordered prefix (it MAY append conditions),
+  carry `provenance.method: derived` and a finding beginning with `corrected:`
+  that names the parent rule and states the change.  It MUST have at least one
+  `proved` verification record, inherits no status from its parent and does
+  not replace it: the parent stays in the rule set with its counterexample.
+  A faithfulness check reports corrected variants separately; it checks the
+  pattern and the conditions prefix and cannot vouch for the changed
+  replacement, whose validity rests on the variant's own proof.
 - **V1-R-006.**  `provenance.method` is one of `authored`, `transcribed`,
   `converted` and `derived`; `sources` preserve the original attributions and
   licenses.  A rule migrated from v0.1 carries its v0.1 identity in
