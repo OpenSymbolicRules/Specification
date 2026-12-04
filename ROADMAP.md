@@ -71,7 +71,8 @@ This document outlines the strategic vision and upcoming milestones for the Open
   products, covariant derivatives, and the Hodge star.
 - [ ] **Distributions and generalized functions:** provide domain-safe forms
   for Dirac delta, Heaviside, convolution, and distributional derivatives,
-  coordinated with the transform profiles.
+  coordinated with the transform profiles. Draft proposal:
+  [docs/distributions-profile.md](docs/distributions-profile.md).
 - [ ] **Discrete mathematics and generating functions:** represent sequences,
   recurrences, finite differences, sums, products, and ordinary/exponential
   generating functions alongside Z-transform rules.

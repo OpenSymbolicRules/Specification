@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Draft distributions profile (docs/distributions-profile.md): distributions
+  as functionals on test functions, provisional heads for Dirac δ^(k)_a,
+  Heaviside (with an explicit H(0) profile field), pairing and distributional
+  derivative, and unproved sifting, derivative, unilateral Laplace (0⁻ lower
+  limit) and Fourier rules. Not part of OSR v1.
 - Specify lexical `With` binding and the optional RUBI `Star` extension,
   distinguishing its operational behavior from its mathematical projection.
 - Check `With` binding syntax and `Star` arity and mapping during semantic
